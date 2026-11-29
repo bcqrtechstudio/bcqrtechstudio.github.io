@@ -12,12 +12,12 @@ TEXT = {
     'fr': {
         'home': 'index.html', 'legal': 'mentions-legales.html', 'prefix': '',
         'title': 'BCQR Tech Studio · Applications éducatives',
-        'description': 'BCQR crée et édite des applications éducatives, sans publicité, sans compte et sans collecte '
+        'description': 'BCQR Tech Studio crée et édite des applications éducatives, sans publicité, sans compte et sans collecte '
                        'de données. Go Went Gone : les verbes irréguliers anglais, de la 6e au lycée.',
         'lang_label': 'Langue',
         'hero_label': 'Applications éducatives',
         'hero_title': 'Apprendre, sans distraction.',
-        'hero_lead': 'BCQR crée et édite des applications pour réviser, pensées pour les élèves et rassurantes '
+        'hero_lead': 'BCQR Tech Studio crée et édite des applications pour réviser, pensées pour les élèves et rassurantes '
                      'pour les parents : sans publicité, sans compte, et sans collecte de données.',
         'hero_cta': 'Découvrir Go Went Gone',
         'hero_cta2': 'Voir sur l’App Store',
@@ -88,12 +88,12 @@ TEXT = {
     'en': {
         'home': 'en/index.html', 'legal': 'en/legal-notice.html', 'prefix': '../',
         'title': 'BCQR Tech Studio · Educational apps',
-        'description': 'BCQR makes and publishes educational apps with no ads, no account and no data collected. '
+        'description': 'BCQR Tech Studio makes and publishes educational apps with no ads, no account and no data collected. '
                        'Go Went Gone: English irregular verbs for French students.',
         'lang_label': 'Language',
         'hero_label': 'Educational apps',
         'hero_title': 'Learning, without distractions.',
-        'hero_lead': 'BCQR makes and publishes revision apps designed for students and reassuring for parents: '
+        'hero_lead': 'BCQR Tech Studio makes and publishes revision apps designed for students and reassuring for parents: '
                      'no ads, no account and no data collected.',
         'hero_cta': 'Discover Go Went Gone',
         'hero_cta2': 'View on the App Store',
