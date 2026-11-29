@@ -47,12 +47,14 @@ TEXT = {
         'legal_title': 'Mentions légales',
         'legal_note': '',
         'publisher': 'Éditeur du site',
-        'publisher_lines': [
-            'Frédéric Becquier, entrepreneur individuel (EI), qui publie sous le nom BCQR Tech Studio',
-            'SIREN : 854 097 276',
-            f'E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a>',
-            'Téléphone : <a href="tel:+33632053013">+33 6 32 05 30 13</a>',
-            'Directeur de la publication : Frédéric Becquier',
+        'legal_label': 'Informations légales',
+        'legal_lead': 'Qui édite ce site, qui l’héberge, et ce qu’il fait de vos données : rien.',
+        'publisher_rows': [
+            ('Éditeur', 'Frédéric Becquier, entrepreneur individuel (EI), qui publie sous le nom BCQR Tech Studio'),
+            ('SIREN', '<span class="mono">854 097 276</span>'),
+            ('E-mail', f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
+            ('Téléphone', '<a class="mono" href="tel:+33632053013">+33 6 32 05 30 13</a>'),
+            ('Publication', 'Frédéric Becquier, directeur de la publication'),
         ],
         'hosting': 'Hébergement',
         'hosting_line': 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
@@ -106,12 +108,14 @@ TEXT = {
         'legal_note': 'This page translates the French <a href="../mentions-legales.html">mentions légales</a>, '
                       'which are the reference version.',
         'publisher': 'Publisher',
-        'publisher_lines': [
-            'Frédéric Becquier, sole proprietor (entrepreneur individuel, EI), publishing under the name BCQR Tech Studio',
-            'SIREN (French business registration number): 854 097 276',
-            f'Email: <a href="mailto:{EMAIL}">{EMAIL}</a>',
-            'Phone: <a href="tel:+33632053013">+33 6 32 05 30 13</a>',
-            'Publication director: Frédéric Becquier',
+        'legal_label': 'Legal information',
+        'legal_lead': 'Who publishes this site, who hosts it, and what it does with your data: nothing.',
+        'publisher_rows': [
+            ('Publisher', 'Frédéric Becquier, sole proprietor (entrepreneur individuel, EI), publishing under the name BCQR Tech Studio'),
+            ('SIREN', '<span class="mono">854 097 276</span> (French business registration number)'),
+            ('Email', f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
+            ('Phone', '<a class="mono" href="tel:+33632053013">+33 6 32 05 30 13</a>'),
+            ('Publication', 'Frédéric Becquier, publication director'),
         ],
         'hosting': 'Hosting',
         'hosting_line': 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States',
@@ -272,14 +276,31 @@ def home(lang):
 
 def legal(lang):
     t = TEXT[lang]
-    def block(title, lines):
-        return f'      <h2>{title}</h2>\n' + ''.join(f'      <p>{x}</p>\n' for x in lines)
-    note = f'      <p class="small muted note">{t["legal_note"]}</p>\n' if t['legal_note'] else ''
-    return head(lang, f"{t['legal_title']} · BCQR Tech Studio", t['description'], 'legal') + header(lang, 'legal') + f'''<main class="legal">
+    rows = ''.join(f'''
+          <div class="row"><dt class="label">{k}</dt><dd>{v}</dd></div>''' for k, v in t['publisher_rows'])
+    def card(n, title, body):
+        return f'''
+      <section class="legal-card">
+        <p class="label"><span class="accent">{n:02d}</span> · {title}</p>
+        {body}
+      </section>'''
+    paras = lambda lines: ''.join(f'<p>{x}</p>' for x in lines)
+    note = f'\n        <p class="small muted" style="margin-top:var(--space-4)">{t["legal_note"]}</p>' if t['legal_note'] else ''
+    return head(lang, f"{t['legal_title']} · BCQR Tech Studio", t['description'], 'legal') + header(lang, 'legal') + f'''<main>
+  <div class="hero legal-hero">
     <div class="wrap">
-      <h1>{t['legal_title']}</h1>
-{note}{block(t['publisher'], t['publisher_lines'])}{block(t['hosting'], [t['hosting_line']])}{block(t['data'], t['data_lines'])}{block(t['ip'], [t['ip_line']])}      <p style="margin-top:var(--space-12)"><a href="./">{t['back']}</a></p>
+      <div class="hero-text">
+        <p class="label">{t['legal_label']}</p>
+        <h1 style="margin-top:var(--space-4)">{t['legal_title']}</h1>
+        <p class="lead">{t['legal_lead']}</p>{note}
+      </div>
     </div>
+  </div>
+  <div class="legal">
+    <div class="wrap">{card(1, t['publisher'], f'<dl class="rows">{rows}\n        </dl>')}{card(2, t['hosting'], f"<p>{t['hosting_line']}</p>")}{card(3, t['data'], paras(t['data_lines']))}{card(4, t['ip'], f"<p>{t['ip_line']}</p>")}
+      <p style="margin-top:var(--space-6)"><a href="./">{t['back']}</a></p>
+    </div>
+  </div>
 </main>
 ''' + footer(lang)
 
