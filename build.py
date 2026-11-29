@@ -11,37 +11,51 @@ EMAIL = 'bcqr.tech.studio@gmail.com'
 TEXT = {
     'fr': {
         'home': 'index.html', 'legal': 'mentions-legales.html', 'prefix': '',
-        'title': 'BCQR Tech Studio · Backends web et apps mobiles',
-        'description': 'BCQR conçoit des backends web et des applications mobiles, et publie ses propres apps, '
-                       'comme Go Went Gone.',
+        'title': 'BCQR Tech Studio · Applications éducatives',
+        'description': 'BCQR crée et édite des applications éducatives, sans publicité, sans compte et sans collecte '
+                       'de données. Go Went Gone : les verbes irréguliers anglais, de la 6e au lycée.',
         'lang_label': 'Langue',
-        'hero_label': 'Backend · Mobile',
-        'hero_title': 'Du code solide, livré.',
-        'hero_lead': 'Je conçois des backends Java et des apps Flutter, de la spec à la mise en production, '
-                     'et je publie mes propres applications.',
-        'hero_cta': 'Écrivez-moi',
-        'hero_cta2': 'Voir Go Went Gone',
-        'build_label': 'Ce que je construis',
-        'build_title': 'Deux métiers, un même soin',
-        'cards': [
-            ('Backend', 'Backends web', 'API Spring Boot en Java : conception, développement, tests et mise en production.'),
-            ('Mobile', 'Apps mobiles', 'Applications Flutter pour iOS et Android, de la maquette à la publication sur les stores.'),
-        ],
+        'hero_label': 'Applications éducatives',
+        'hero_title': 'Apprendre, sans distraction.',
+        'hero_lead': 'BCQR crée et édite des applications pour réviser, pensées pour les élèves et rassurantes '
+                     'pour les parents : sans publicité, sans compte, et sans collecte de données.',
+        'hero_cta': 'Découvrir Go Went Gone',
+        'hero_cta2': 'Voir sur l’App Store',
         'apps_label': 'Mes applications',
         'apps_title': 'Go Went Gone',
         'app_tag': 'Les verbes irréguliers anglais, de la 6e au lycée.',
-        'facts': ['165 verbes', '6e → lycée', 'iOS'],
+        'facts': ['165 verbes', '6e → lycée', 'iPhone'],
+        'app_intro': 'Go, went, gone… La liste à connaître par cœur pour chaque interro. Go Went Gone la fait '
+                     'réviser en quelques minutes par jour, classe par classe.',
         'points': [
-            'Cartes, entraînement corrigé tout de suite et interros blanches notées sur 20',
-            'Sans publicité, sans compte, aucune donnée collectée',
-            'Texte agrandissable, mode sombre, contrastes vérifiés',
+            ('Cartes', 'Le verbe en français d’un côté, les trois formes de l’autre, avec la prononciation.'),
+            ('Entraînement', 'L’élève écrit les trois formes, la correction arrive tout de suite. '
+                             'Les verbes ratés reviennent jusqu’à ce qu’ils soient sus.'),
+            ('Interros blanches', '20 verbes tirés au hasard, sans aide, notés sur 20 comme en classe.'),
+            ('Mes listes', 'Les verbes de la prochaine interro, choisis un par un, à réviser seuls.'),
         ],
+        'price': 'Les verbes de 6e sont gratuits. La version complète, de la 5e au lycée, s’achète une seule fois : '
+                 'pas d’abonnement.',
         'app_cta': 'Voir sur l’App Store',
         'app_help': 'Aide', 'app_privacy': 'Confidentialité',
         'alts': ['Écran Cartes de Go Went Gone', 'Écran S’entraîner de Go Went Gone', 'Écran Interro de Go Went Gone'],
+        'parents_label': 'Pour les parents',
+        'parents_title': 'Une application que vous pouvez laisser entre leurs mains',
+        'parents': [
+            ('Sans publicité', 'Rien à toucher en dehors de la révision, aucune pub pour distraire ou faire acheter.'),
+            ('Sans compte', 'Ni inscription, ni adresse e-mail à donner : l’application s’ouvre et on révise.'),
+            ('Aucune donnée collectée', 'Les progrès restent sur le téléphone. Rien n’est envoyé, à personne.'),
+            ('Lisible par tous', 'Police conçue pour la lisibilité, texte agrandissable, mode sombre et contrastes vérifiés.'),
+        ],
+        'teachers_label': 'Pour les professeurs',
+        'teachers_title': 'La liste de la classe, révisée à la maison',
+        'teachers_text': 'Les verbes suivent les classes du collège et du lycée. Avec « Mes listes », un élève révise '
+                         'exactement les verbes de la prochaine interro, et l’interro blanche lui montre où il en est.',
+        'teachers_cta': 'Une remarque sur la liste de verbes, une idée pour la classe ? Écrivez-moi :',
         'contact_label': 'Contact',
-        'contact_title': 'Un projet, une question ?',
-        'contact_text': 'Décrivez-moi votre besoin, je vous réponds rapidement.',
+        'contact_title': 'Une question, une idée ?',
+        'contact_text': 'Élève, parent ou professeur : écrivez-moi, je réponds rapidement. Pour l’aide sur '
+                        'Go Went Gone, voyez aussi la <a href="' + GWG + 'support.html">page d’aide</a>.',
         'legal_link': 'Mentions légales',
         # legal page
         'legal_title': 'Mentions légales',
@@ -73,36 +87,51 @@ TEXT = {
     },
     'en': {
         'home': 'en/index.html', 'legal': 'en/legal-notice.html', 'prefix': '../',
-        'title': 'BCQR Tech Studio · Web backends and mobile apps',
-        'description': 'BCQR designs web backends and mobile apps, and publishes its own apps, such as Go Went Gone.',
+        'title': 'BCQR Tech Studio · Educational apps',
+        'description': 'BCQR makes and publishes educational apps with no ads, no account and no data collected. '
+                       'Go Went Gone: English irregular verbs for French students.',
         'lang_label': 'Language',
-        'hero_label': 'Backend · Mobile',
-        'hero_title': 'Solid code, delivered.',
-        'hero_lead': 'I design Java backends and Flutter apps, from the spec to production, '
-                     'and I publish my own apps.',
-        'hero_cta': 'Write to me',
-        'hero_cta2': 'See Go Went Gone',
-        'build_label': 'What I build',
-        'build_title': 'Two crafts, the same care',
-        'cards': [
-            ('Backend', 'Web backends', 'Spring Boot APIs in Java: design, development, testing and production.'),
-            ('Mobile', 'Mobile apps', 'Flutter apps for iOS and Android, from mockup to store release.'),
-        ],
+        'hero_label': 'Educational apps',
+        'hero_title': 'Learning, without distractions.',
+        'hero_lead': 'BCQR makes and publishes revision apps designed for students and reassuring for parents: '
+                     'no ads, no account and no data collected.',
+        'hero_cta': 'Discover Go Went Gone',
+        'hero_cta2': 'View on the App Store',
         'apps_label': 'My apps',
         'apps_title': 'Go Went Gone',
         'app_tag': 'English irregular verbs for French students, from middle school to high school. The app is in French.',
-        'facts': ['165 verbs', 'Grades 6 → 12', 'iOS'],
+        'facts': ['165 verbs', 'Grades 6 → 12', 'iPhone'],
+        'app_intro': 'Go, went, gone… The list French students must know by heart for every test. Go Went Gone '
+                     'drills it in a few minutes a day, school year by school year.',
         'points': [
-            'Flashcards, practice with instant correction and mock tests marked out of 20',
-            'No ads, no account, no data collected',
-            'Larger text, dark mode, checked contrast',
+            ('Flashcards', 'The verb in French on one side, its three forms on the other, with pronunciation.'),
+            ('Practice', 'Students type the three forms and get corrected instantly. Missed verbs come back '
+                         'until they know them.'),
+            ('Mock tests', '20 random verbs, no help, marked out of 20 like at school.'),
+            ('My lists', 'The verbs of the next test, picked one by one, to revise on their own.'),
         ],
+        'price': 'The first-year verbs are free. The full version, up to high school, is a one-time purchase: '
+                 'no subscription.',
         'app_cta': 'View on the App Store',
         'app_help': 'Help (French)', 'app_privacy': 'Privacy (French)',
         'alts': ['Go Went Gone flashcards screen', 'Go Went Gone practice screen', 'Go Went Gone mock test screen'],
+        'parents_label': 'For parents',
+        'parents_title': 'An app you can leave in their hands',
+        'parents': [
+            ('No ads', 'Nothing to tap but the revision: no ads to distract or to sell.'),
+            ('No account', 'No sign-up, no email address: the app opens and they revise.'),
+            ('No data collected', 'Progress stays on the phone. Nothing is sent, to anyone.'),
+            ('Readable by everyone', 'A typeface designed for legibility, larger text, dark mode and checked contrast.'),
+        ],
+        'teachers_label': 'For teachers',
+        'teachers_title': 'The class list, revised at home',
+        'teachers_text': 'Verbs follow the French school years. With “My lists”, a student revises exactly the verbs '
+                         'of the next test, and the mock test shows where they stand.',
+        'teachers_cta': 'A remark on the verb list, an idea for the classroom? Write to me:',
         'contact_label': 'Contact',
-        'contact_title': 'A project, a question?',
-        'contact_text': 'Tell me what you need; I answer quickly.',
+        'contact_title': 'A question, an idea?',
+        'contact_text': 'Student, parent or teacher: write to me, I answer quickly. For help with Go Went Gone, '
+                        'see also the <a href="' + GWG + 'support.html">help page</a> (in French).',
         'legal_link': 'Legal notice',
         'legal_title': 'Legal notice',
         'legal_note': 'This page translates the French <a href="../mentions-legales.html">mentions légales</a>, '
@@ -197,16 +226,16 @@ def footer(lang):
 def home(lang):
     t = TEXT[lang]
     p = t['prefix']
-    cards = '\n'.join(f'''      <div class="card">
-        <p class="label">{label}</p>
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </div>''' for label, title, text in t['cards'])
     facts = ''.join(f'<li>{f}</li>' for f in t['facts'])
-    points = ''.join(f'\n          <li>{x}</li>' for x in t['points'])
+    points = ''.join(f"""
+          <div class="row"><dt class="label">{k}</dt><dd>{v}</dd></div>""" for k, v in t['points'])
     shots = '\n'.join(f'        <img src="{p}img/{f}.jpg" alt="{a}" loading="lazy">'
                       for f, a in zip(['cartes', 'entrainement', 'interro'], t['alts']))
-    return head(lang, t['title'], t['description'], 'home') + header(lang, 'home') + f'''<main>
+    parents = '\n'.join(f"""      <div class="card">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>""" for title, text in t['parents'])
+    return head(lang, t['title'], t['description'], 'home') + header(lang, 'home') + f"""<main>
   <div class="hero">
     <div class="wrap">
       <div class="hero-text">
@@ -214,25 +243,13 @@ def home(lang):
         <h1 class="display" style="margin-top:var(--space-4)">{t['hero_title']}</h1>
         <p class="lead">{t['hero_lead']}</p>
         <div class="actions">
-          <a class="button" href="mailto:{EMAIL}">{t['hero_cta']}</a>
-          <a class="button button-quiet" href="#apps">{t['hero_cta2']}</a>
+          <a class="button" href="#apps">{t['hero_cta']}</a>
+          <a class="button button-quiet" href="{APP_STORE}">{t['hero_cta2']}</a>
         </div>
       </div>
       <img class="emblem" src="{p}img/bcqr-emblem-blue.svg" alt="">
     </div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">{t['build_label']}</p>
-        <h2>{t['build_title']}</h2>
-      </div>
-      <div class="grid-2">
-{cards}
-      </div>
-    </div>
-  </section>
 
   <section id="apps">
     <div class="wrap product">
@@ -246,8 +263,10 @@ def home(lang):
           </div>
         </div>
         <ul class="facts">{facts}</ul>
-        <ul class="points">{points}
-        </ul>
+        <p style="margin-top:var(--space-4)">{t['app_intro']}</p>
+        <dl class="rows features">{points}
+        </dl>
+        <p class="small muted" style="margin-top:var(--space-4)">{t['price']}</p>
         <div class="actions">
           <a class="button" href="{APP_STORE}">{t['app_cta']}</a>
           <a href="{GWG}support.html">{t['app_help']}</a>
@@ -260,18 +279,44 @@ def home(lang):
     </div>
   </section>
 
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">{t['parents_label']}</p>
+        <h2>{t['parents_title']}</h2>
+      </div>
+      <div class="grid-4">
+{parents}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap teachers">
+      <div>
+        <p class="label">{t['teachers_label']}</p>
+        <h2 style="margin-top:var(--space-2)">{t['teachers_title']}</h2>
+      </div>
+      <div>
+        <p>{t['teachers_text']}</p>
+        <p class="muted" style="margin-top:var(--space-4)">{t['teachers_cta']}
+          <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="contact">
     <div class="wrap">
       <div>
         <p class="label">{t['contact_label']}</p>
         <h2 style="margin-top:var(--space-2)">{t['contact_title']}</h2>
-        <p class="muted" style="margin-top:var(--space-2)">{t['contact_text']}</p>
+        <p class="muted" style="margin-top:var(--space-2); max-width:34em">{t['contact_text']}</p>
       </div>
       <a class="button" href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
   </section>
 </main>
-''' + footer(lang)
+""" + footer(lang)
 
 
 def legal(lang):
