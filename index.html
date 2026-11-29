@@ -3,175 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BCQR Tech Studio</title>
-<meta name="description" content="BCQR Tech Studio, studio indépendant d’applications éducatives. Éditeur de Go Went Gone, les verbes irréguliers anglais de la 6e au lycée.">
-<link rel="icon" href="img/go-went-gone.png">
-<style>
-  /* Fonts are hosted here: nothing is loaded from another site. */
-  @font-face { font-family: 'Bricolage'; src: url(fonts/BricolageGrotesque-ExtraBold.ttf); font-weight: 800; font-display: swap; }
-  @font-face { font-family: 'Atkinson'; src: url(fonts/AtkinsonHyperlegible-Regular.ttf); font-weight: 400; font-display: swap; }
-  @font-face { font-family: 'Atkinson'; src: url(fonts/AtkinsonHyperlegible-Bold.ttf); font-weight: 700; font-display: swap; }
-  @font-face { font-family: 'Atkinson'; src: url(fonts/AtkinsonHyperlegible-Italic.ttf); font-style: italic; font-display: swap; }
-
-  :root { --bg: #f6f3ec; --ink: #13302b; --soft: #4c625d; --teal: #127369; --teal-ink: #ffffff; --hl: #ffe36e;
-          --card: #ffffff; --line: #e2dccf; --shadow: 0 18px 40px rgba(19,48,43,.10); }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1716; --ink: #e8f0ee; --soft: #9fb3ae; --teal: #3bbfae; --teal-ink: #06231f; --card: #172321;
-            --line: #26352f; --shadow: 0 18px 40px rgba(0,0,0,.35); }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 'Atkinson', -apple-system, system-ui, sans-serif; }
-  a { color: var(--teal); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .display { font-family: 'Bricolage', 'Atkinson', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-  mark { background: var(--hl); color: #13302b; padding: 0 .12em; border-radius: .14em;
-         -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-
-  /* Header */
-  header { padding: 22px 0; }
-  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .logo { height: 42px; padding: 0 11px; border-radius: 12px; background: var(--teal); color: var(--teal-ink);
-          display: grid; place-items: center; font-size: 17px; letter-spacing: .01em; }
-  .brand span { font-size: 20px; }
-
-  /* Hero */
-  .hero { padding: 48px 0 64px; }
-  .hero h1 { font-size: clamp(42px, 7vw, 76px); margin: 0 0 22px; max-width: 13ch; }
-  .hero p { font-size: 21px; color: var(--soft); max-width: 36ch; margin: 0; }
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding: 0; list-style: none; }
-  .pills li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
-              font-weight: 700; font-size: 16px; }
-  .pills li::before { content: '✓'; color: var(--teal); margin-right: 8px; }
-
-  /* App */
-  section { padding: 40px 0; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-weight: 700; color: var(--soft); margin: 0 0 14px; }
-  .app { background: var(--card); border: 1px solid var(--line); border-radius: 32px; box-shadow: var(--shadow);
-         padding: 36px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; overflow: hidden; }
-  .app-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-  .app-head img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
-  .app h2 { font-size: 40px; margin: 0; }
-  .app .tag { color: var(--soft); margin: 4px 0 0; font-size: 17px; }
-  .app ul { margin: 18px 0 26px; padding-left: 0; list-style: none; }
-  .app li { padding-left: 30px; position: relative; margin: 8px 0; }
-  .app li::before { content: ''; position: absolute; left: 0; top: .45em; width: 16px; height: 16px; border-radius: 5px; background: var(--hl); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-  .button { display: inline-block; background: var(--teal); color: var(--teal-ink); text-decoration: none; font-weight: 700;
-            padding: 14px 26px; border-radius: 999px; font-size: 18px; }
-  .button:hover { filter: brightness(1.08); }
-  .small-links a { margin-right: 16px; font-size: 16px; }
-  .shots { display: flex; gap: 14px; justify-content: center; }
-  .shots img { width: 31%; max-width: 170px; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .shots img:nth-child(2) { transform: translateY(-18px); }
-
-  /* Values */
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .value { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; }
-  .value h3 { font-size: 24px; margin: 0 0 8px; }
-  .value p { margin: 0; color: var(--soft); font-size: 17px; }
-
-  /* Contact */
-  .contact { background: var(--teal); color: var(--teal-ink); border-radius: 32px; padding: 40px 36px;
-             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .contact h2 { font-size: 34px; margin: 0 0 6px; }
-  .contact p { margin: 0; opacity: .9; }
-  .contact a.mail { background: var(--hl); color: #13302b; text-decoration: none; font-weight: 700; padding: 14px 24px;
-                    border-radius: 999px; white-space: nowrap; }
-
-  footer { padding: 40px 0 56px; color: var(--soft); font-size: 15px; }
-  footer a { color: var(--soft); }
-
-  @media (max-width: 760px) {
-    .hero { padding: 24px 0 40px; }
-    .app { grid-template-columns: 1fr; padding: 26px; gap: 28px; border-radius: 26px; }
-    .app h2 { font-size: 32px; }
-    .values { grid-template-columns: 1fr; }
-    .contact { padding: 30px 24px; border-radius: 26px; }
-    .contact a.mail { white-space: normal; }
-  }
-</style>
+<title>BCQR Tech Studio · Backends web et apps mobiles</title>
+<meta name="description" content="BCQR conçoit des backends web et des applications mobiles, et publie ses propres apps, comme Go Went Gone.">
+<link rel="alternate" hreflang="fr" href="https://bcqrtechstudio.github.io/">
+<link rel="alternate" hreflang="en" href="https://bcqrtechstudio.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://bcqrtechstudio.github.io/">
+<link rel="icon" href="img/bcqr-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="wrap">
-  <a class="brand" href="./"><span class="logo display">BCQR</span><span class="display">Tech Studio</span></a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="./" aria-label="BCQR Tech Studio">
+      <img class="logo logo-light" src="img/bcqr-tech-studio-horizontal.svg" alt="BCQR Tech Studio">
+      <img class="logo logo-dark" src="img/bcqr-tech-studio-horizontal-on-dark.svg" alt="BCQR Tech Studio">
+    </a>
+    <nav class="lang" aria-label="Langue"><span aria-current="page">FR</span><a href="en/" hreflang="en" lang="en">EN</a></nav>
+  </div>
 </header>
-
-<main class="wrap">
+<main>
   <div class="hero">
-    <h1 class="display">Des apps pour apprendre, <mark>sans distraction.</mark></h1>
-    <p>Studio indépendant en France. Nous créons des applications éducatives simples, pensées pour les élèves et rassurantes pour les parents.</p>
-    <ul class="pills">
-      <li>Sans publicité</li>
-      <li>Sans compte</li>
-      <li>Aucune donnée collectée</li>
-    </ul>
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="label">Backend · Mobile</p>
+        <h1 class="display" style="margin-top:var(--space-4)">Du code solide, livré.</h1>
+        <p class="lead">Je conçois des backends Java et des apps Flutter, de la spec à la mise en production, et je publie mes propres applications.</p>
+        <div class="actions">
+          <a class="button" href="mailto:bcqr.tech.studio@gmail.com">Écrivez-moi</a>
+          <a class="button button-quiet" href="#apps">Voir Go Went Gone</a>
+        </div>
+      </div>
+      <img class="emblem" src="img/bcqr-emblem-blue.svg" alt="">
+    </div>
   </div>
 
   <section>
-    <p class="eyebrow">Nos applications</p>
-    <div class="app">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Ce que je construis</p>
+        <h2>Deux métiers, un même soin</h2>
+      </div>
+      <div class="grid-2">
+      <div class="card">
+        <p class="label">Backend</p>
+        <h3>Backends web</h3>
+        <p>API Spring Boot en Java : conception, développement, tests et mise en production.</p>
+      </div>
+      <div class="card">
+        <p class="label">Mobile</p>
+        <h3>Apps mobiles</h3>
+        <p>Applications Flutter pour iOS et Android, de la maquette à la publication sur les stores.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap product">
       <div>
-        <div class="app-head">
-          <img src="img/go-went-gone.png" alt="Icône de Go Went Gone">
+        <p class="label" style="margin-bottom:var(--space-4)">Mes applications</p>
+        <div class="product-head">
+          <img src="img/go-went-gone.png" alt="">
           <div>
-            <h2 class="display">Go Went Gone</h2>
-            <p class="tag">Les verbes irréguliers anglais, de la 6e au lycée</p>
+            <h2>Go Went Gone</h2>
+            <p class="muted">Les verbes irréguliers anglais, de la 6e au lycée.</p>
           </div>
         </div>
-        <ul>
-          <li>Des cartes pour apprendre, avec la prononciation</li>
-          <li>Un entraînement corrigé tout de suite</li>
-          <li>Des interros blanches notées sur 20, comme en classe</li>
-          <li>Des badges et des séries pour rester motivé</li>
+        <ul class="facts"><li>165 verbes</li><li>6e → lycée</li><li>iOS</li></ul>
+        <ul class="points">
+          <li>Cartes, entraînement corrigé tout de suite et interros blanches notées sur 20</li>
+          <li>Sans publicité, sans compte, aucune donnée collectée</li>
+          <li>Texte agrandissable, mode sombre, contrastes vérifiés</li>
         </ul>
         <div class="actions">
           <a class="button" href="https://apps.apple.com/app/id6819055885">Voir sur l’App Store</a>
-          <span class="small-links">
-            <a href="https://bcqrtechstudio.github.io/go-went-gone/support.html">Aide</a>
-            <a href="https://bcqrtechstudio.github.io/go-went-gone/confidentialite.html">Confidentialité</a>
-          </span>
+          <a href="https://bcqrtechstudio.github.io/go-went-gone/support.html">Aide</a>
+          <a href="https://bcqrtechstudio.github.io/go-went-gone/confidentialite.html">Confidentialité</a>
         </div>
       </div>
       <div class="shots">
-        <img src="img/cartes.jpg" alt="Écran Cartes : une carte retournée avec les trois formes d’un verbe">
-        <img src="img/entrainement.jpg" alt="Écran S’entraîner : une réponse juste, corrigée tout de suite">
-        <img src="img/interro.jpg" alt="Écran Interro : l’interro blanche et la progression des notes">
+        <img src="img/cartes.jpg" alt="Écran Cartes de Go Went Gone" loading="lazy">
+        <img src="img/entrainement.jpg" alt="Écran S’entraîner de Go Went Gone" loading="lazy">
+        <img src="img/interro.jpg" alt="Écran Interro de Go Went Gone" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section>
-    <p class="eyebrow">Nos engagements</p>
-    <div class="values">
-      <div class="value">
-        <h3 class="display">Pour apprendre</h3>
-        <p>Pas de publicité ni de distraction : l’écran est consacré à l’apprentissage.</p>
-      </div>
-      <div class="value">
-        <h3 class="display">Respect de la vie privée</h3>
-        <p>Pas de compte, aucune donnée collectée : les progrès restent sur le téléphone.</p>
-      </div>
-      <div class="value">
-        <h3 class="display">Lisible par tous</h3>
-        <p>Police conçue pour la lisibilité, texte agrandissable, mode sombre et contrastes soignés.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="contact">
+  <section class="contact">
+    <div class="wrap">
       <div>
-        <h2 class="display">Une question, une idée ?</h2>
-        <p>Élève, parent, professeur ou établissement : écrivez-nous, nous répondons vite.</p>
+        <p class="label">Contact</p>
+        <h2 style="margin-top:var(--space-2)">Un projet, une question ?</h2>
+        <p class="muted" style="margin-top:var(--space-2)">Décrivez-moi votre besoin, je vous réponds rapidement.</p>
       </div>
-      <a class="mail" href="mailto:bcqr.tech.studio@gmail.com">bcqr.tech.studio@gmail.com</a>
+      <a class="button" href="mailto:bcqr.tech.studio@gmail.com">bcqr.tech.studio@gmail.com</a>
     </div>
   </section>
 </main>
-
-<footer class="wrap">
-  © 2026 BCQR Tech Studio · <a href="mentions-legales.html">Mentions légales</a>
+<footer class="site-footer">
+  <div class="wrap small muted">
+    <span>© 2026 BCQR Tech Studio</span>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </div>
 </footer>
 </body>
 </html>
