@@ -167,13 +167,17 @@ def head(lang, title, description, page):
     t = TEXT[lang]
     p = t['prefix']
     alt = {k: BASE + TEXT[k][page].replace('index.html', '') for k in TEXT}
+    # The legal notice stays reachable but out of search results, so a search
+    # for the publisher's name doesn't lead to it. Not blocked in robots.txt,
+    # or search engines could never read this tag.
+    robots = '\n<meta name="robots" content="noindex">' if page == 'legal' else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{description}">
+<meta name="description" content="{description}">{robots}
 <link rel="alternate" hreflang="fr" href="{alt['fr']}">
 <link rel="alternate" hreflang="en" href="{alt['en']}">
 <link rel="alternate" hreflang="x-default" href="{alt['fr']}">
