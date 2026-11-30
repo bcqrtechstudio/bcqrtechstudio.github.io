@@ -1,0 +1,7 @@
+# Every page may be crawled. The legal notice is kept out of search results
+# by its own noindex tag, which search engines can only read if it isn't
+# blocked here.
+User-agent: *
+Allow: /
+
+Sitemap: https://bcqrtechstudio.github.io/sitemap.xml
