@@ -5,6 +5,7 @@ Run `python3 build.py` after changing a text here; styles live in site.css.
 
 BASE = 'https://bcqrtechstudio.github.io/'
 APP_STORE = 'https://apps.apple.com/app/id6819055885'
+GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.bcqrtechstudio.gowentgone'
 GWG = BASE + 'go-went-gone/'
 EMAIL = 'bcqr.tech.studio@gmail.com'
 
@@ -21,10 +22,11 @@ TEXT = {
                      'pour les parents : sans publicité, sans compte, et sans collecte de données.',
         'hero_cta': 'Découvrir Go Went Gone',
         'hero_cta2': 'Voir sur l’App Store',
+        'hero_cta3': 'Voir sur Google Play',
         'apps_label': 'Mes applications',
         'apps_title': 'Go Went Gone',
         'app_tag': 'Les verbes irréguliers anglais, de la 6e au lycée.',
-        'facts': ['165 verbes', '6e → lycée', 'iPhone'],
+        'facts': ['165 verbes', '6e → lycée', 'iPhone et Android'],
         'app_intro': 'Go, went, gone… La liste à connaître par cœur pour chaque interro. Go Went Gone la fait '
                      'réviser en quelques minutes par jour, classe par classe.',
         'points': [
@@ -37,6 +39,7 @@ TEXT = {
         'price': 'Les verbes de 6e sont gratuits. La version complète, de la 5e au lycée, s’achète une seule fois : '
                  'pas d’abonnement.',
         'app_cta': 'Voir sur l’App Store',
+        'app_cta2': 'Voir sur Google Play',
         'app_help': 'Aide', 'app_privacy': 'Confidentialité',
         'alts': ['Écran Cartes de Go Went Gone', 'Écran S’entraîner de Go Went Gone', 'Écran Interro de Go Went Gone'],
         'parents_label': 'Pour les parents',
@@ -82,7 +85,7 @@ TEXT = {
         ],
         'ip': 'Propriété intellectuelle',
         'ip_line': 'Les textes, images et logos de ce site appartiennent à BCQR Tech Studio, sauf mention contraire. '
-                   'App Store est une marque d’Apple Inc. Polices sous licence SIL Open Font License.',
+                   'App Store est une marque d’Apple Inc. Google Play est une marque de Google LLC. Polices sous licence SIL Open Font License.',
         'back': 'Retour à l’accueil',
     },
     'en': {
@@ -97,10 +100,11 @@ TEXT = {
                      'no ads, no account and no data collected.',
         'hero_cta': 'Discover Go Went Gone',
         'hero_cta2': 'View on the App Store',
+        'hero_cta3': 'View on Google Play',
         'apps_label': 'My apps',
         'apps_title': 'Go Went Gone',
         'app_tag': 'English irregular verbs for French students, from middle school to high school. The app is in French.',
-        'facts': ['165 verbs', 'Grades 6 → 12', 'iPhone'],
+        'facts': ['165 verbs', 'Grades 6 → 12', 'iPhone & Android'],
         'app_intro': 'Go, went, gone… The list French students must know by heart for every test. Go Went Gone '
                      'drills it in a few minutes a day, school year by school year.',
         'points': [
@@ -113,6 +117,7 @@ TEXT = {
         'price': 'The first-year verbs are free. The full version, up to high school, is a one-time purchase: '
                  'no subscription.',
         'app_cta': 'View on the App Store',
+        'app_cta2': 'View on Google Play',
         'app_help': 'Help (French)', 'app_privacy': 'Privacy (French)',
         'alts': ['Go Went Gone flashcards screen', 'Go Went Gone practice screen', 'Go Went Gone mock test screen'],
         'parents_label': 'For parents',
@@ -157,7 +162,7 @@ TEXT = {
         ],
         'ip': 'Intellectual property',
         'ip_line': 'The texts, images and logos on this site belong to BCQR Tech Studio unless stated otherwise. '
-                   'App Store is a trademark of Apple Inc. Fonts under the SIL Open Font License.',
+                   'App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. Fonts under the SIL Open Font License.',
         'back': 'Back to home',
     },
 }
@@ -249,6 +254,7 @@ def home(lang):
         <div class="actions">
           <a class="button" href="#apps">{t['hero_cta']}</a>
           <a class="button button-quiet" href="{APP_STORE}">{t['hero_cta2']}</a>
+          <a class="button button-quiet" href="{GOOGLE_PLAY}">{t['hero_cta3']}</a>
         </div>
       </div>
       <img class="emblem" src="{p}img/bcqr-emblem-blue.svg" alt="">
@@ -273,6 +279,7 @@ def home(lang):
         <p class="small muted" style="margin-top:var(--space-4)">{t['price']}</p>
         <div class="actions">
           <a class="button" href="{APP_STORE}">{t['app_cta']}</a>
+          <a class="button" href="{GOOGLE_PLAY}">{t['app_cta2']}</a>
           <a href="{GWG}support.html">{t['app_help']}</a>
           <a href="{GWG}confidentialite.html">{t['app_privacy']}</a>
         </div>
